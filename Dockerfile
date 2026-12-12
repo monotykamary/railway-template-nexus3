@@ -4,4 +4,5 @@ RUN apk add --no-cache su-exec
 COPY entrypoint.sh /usr/local/bin/nexus-railway-entrypoint
 RUN chmod +x /usr/local/bin/nexus-railway-entrypoint
 EXPOSE 8081
-ENTRYPOINT ["/usr/local/bin/nexus-railway-entrypoint"]
+COPY --chmod=0755 pace.sh /usr/local/bin/nexus-pace
+ENTRYPOINT ["/usr/local/bin/nexus-pace"]
